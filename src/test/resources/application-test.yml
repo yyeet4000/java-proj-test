@@ -1,0 +1,19 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  kafka:
+    consumer:
+      auto-offset-reset: earliest
+
+app:
+  outbox:
+    fixed-delay: 100ms
+    send-timeout: 10s
+    max-attempts: 3
+    published-retention: 1d
+    cleanup-delay: 1h
+    cleanup-batch-size: 100
+    health-max-pending-age: 1m
